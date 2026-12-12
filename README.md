@@ -20,7 +20,7 @@ restaurant-ordering-system/
 │   ├── 03_queries.sql           CRUD operations and reports
 │   └── 04_constraint_tests.sql  statements that are supposed to fail
 ├── docs/
-│   └── er_diagram.png
+│   └── er_diagram.drawio.jpeg
 ├── screenshots/
 └── README.md
 ```
