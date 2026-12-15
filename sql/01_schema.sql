@@ -1,29 +1,20 @@
--- Restaurant Ordering System
--- B103 Databases & Big Data - Gisma
+-- Restaurant Ordering System (B103) - Ammar Hassaan
 -- MariaDB 13.1
---
--- Run this file first. It drops everything and rebuilds the schema,
--- so it can be re-run at any time.
+-- run this file first. it deletes the old database and creates it again
 
 DROP DATABASE IF EXISTS ammar_foodgisma;
 CREATE DATABASE ammar_foodgisma;
 USE ammar_foodgisma;
 
 
--- ------------------------------------------------------------
--- categories
--- ------------------------------------------------------------
+-- menu groups (burgers, pizza, ...)
 CREATE TABLE categories (
     category_id   INT PRIMARY KEY AUTO_INCREMENT,
     name          VARCHAR(50) NOT NULL UNIQUE
 );
 
 
--- ------------------------------------------------------------
--- products
--- is_available: a product that already appears in orders is never
--- deleted, it is hidden instead (keeps sales history correct)
--- ------------------------------------------------------------
+-- products that were sold are not deleted, we set is_available = FALSE
 CREATE TABLE products (
     product_id    INT PRIMARY KEY AUTO_INCREMENT,
     category_id   INT NOT NULL,
@@ -35,10 +26,7 @@ CREATE TABLE products (
 );
 
 
--- ------------------------------------------------------------
--- customers
--- every customer is registered, even for takeaway
--- ------------------------------------------------------------
+-- every customer has to be registered (also takeaway)
 CREATE TABLE customers (
     customer_id   INT PRIMARY KEY AUTO_INCREMENT,
     full_name     VARCHAR(100) NOT NULL,
@@ -48,9 +36,6 @@ CREATE TABLE customers (
 );
 
 
--- ------------------------------------------------------------
--- employees
--- ------------------------------------------------------------
 CREATE TABLE employees (
     employee_id   INT PRIMARY KEY AUTO_INCREMENT,
     full_name     VARCHAR(100) NOT NULL,
@@ -59,11 +44,7 @@ CREATE TABLE employees (
 );
 
 
--- ------------------------------------------------------------
--- orders
--- one cashier takes the order and the payment together,
--- one payment method per order (no split payments)
--- ------------------------------------------------------------
+-- the cashier takes the order and the payment, only one payment method
 CREATE TABLE orders (
     order_id          INT PRIMARY KEY AUTO_INCREMENT,
     customer_id       INT NOT NULL,
@@ -81,8 +62,7 @@ CREATE TABLE orders (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id),
 
-    -- dine-in needs a table, delivery needs address + phone,
-    -- takeaway needs neither
+    -- dine_in -> table number, delivery -> address + phone, takeaway -> nothing
     CHECK (
         (order_type = 'dine_in'  AND table_number IS NOT NULL AND delivery_address IS NULL)
      OR (order_type = 'takeaway' AND table_number IS NULL     AND delivery_address IS NULL)
@@ -92,11 +72,8 @@ CREATE TABLE orders (
 );
 
 
--- ------------------------------------------------------------
--- order_items  (junction table, breaks the M:N between orders and products)
--- unit_price is copied at order time, so old reports stay correct
--- after a price change
--- ------------------------------------------------------------
+-- links orders and products (many to many)
+-- unit_price = price at the time of the order, so old sales don't change
 CREATE TABLE order_items (
     order_id     INT NOT NULL,
     product_id   INT NOT NULL,
@@ -110,10 +87,5 @@ CREATE TABLE order_items (
 );
 
 
--- ------------------------------------------------------------
--- indexes
--- InnoDB already indexes every PK, UNIQUE and FK column.
--- The extra index below is for the sales reports, which always
--- filter on status and group by order_date.
--- ------------------------------------------------------------
+-- extra index for the sales reports (they use status and order_date)
 CREATE INDEX idx_orders_status_date ON orders (status, order_date);
