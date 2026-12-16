@@ -16,7 +16,7 @@ orders and the items inside each order. Built with MariaDB 13.1 and DBeaver.
 restaurant-ordering-system/
 ├── sql/
 │   ├── 01_schema.sql            creates the database, 6 tables, constraints, index
-│   ├── 02_sample_data.sql       sample data (re-runnable)
+│   ├── 02_sample_data2.sql       sample data (re-runnable)
 │   ├── 03_queries.sql           CRUD operations and reports
 │   └── 04_constraint_tests.sql  statements that are supposed to fail
 ├── docs/
@@ -29,7 +29,7 @@ restaurant-ordering-system/
 
 1. Install MariaDB and connect to it (I used DBeaver).
 2. Run `sql/01_schema.sql`. This drops and rebuilds the `ammar_foodgisma` database.
-3. Run `sql/02_sample_data.sql`.
+3. Run `sql/02_sample_data2.sql`.
 4. Run the queries in `sql/03_queries.sql` one by one.
 5. Optional: run the statements in `sql/04_constraint_tests.sql` one at a time. Each one should be rejected.
 
