@@ -3,7 +3,7 @@
 Individual project for **B103 Databases & Big Data**, Gisma University of Applied Sciences.
 
 **Author:** Ammar Hassaan (GH1050816)
-**Video demo:** _i will add link_
+**Video demo:** https://youtu.be/N2-llubub4A
 
 A relational database for a fast-food style restaurant: customers, staff, menu,
 orders and the items inside each order. Built with MariaDB 13.1 and DBeaver.
